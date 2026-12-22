@@ -20,11 +20,13 @@ import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/utils";
 import { usePortalScopeProps } from "@/lib/portal-scope";
 import type { rpcContract } from "../../server";
-import { Collapse } from "../Collapse";
-import { GroupHeader } from "../GroupHeader";
-import { openThread } from "../navigation";
-import { SubagentBadge } from "../SubagentBadge";
-import type { ThreadSubagents } from "../useSubagents";
+import {
+  Collapse,
+  GroupHeader,
+  openThread,
+  SubagentBadge,
+  type ThreadSubagents,
+} from "bb-plugin-thread-tree/ui";
 import type { BotMetadata } from "./contract";
 import { BotActivityBadge, BotConversationStatusIcon, BotIcon } from "./BotAvatar";
 import { BotConversationDialog, type BotConversationTarget } from "./ConversationDialog";

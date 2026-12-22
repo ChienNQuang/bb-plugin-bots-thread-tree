@@ -16,15 +16,21 @@ import {
   upstreamBotsListSchema,
   workflowRunSchema,
 } from "./src/bots/contract";
-import { subagentSchema } from "./src/subagents";
-import { automationSummarySchema } from "./src/automations";
-import { githubFolderViewSchema, githubSettingsPatchSchema } from "./src/githubFolder";
-import { REVIEW_SETTINGS, sectionPatchSchema, SETTINGS } from "./src/settings";
-import { threadPullRequestSchema } from "./src/threadPullRequests";
-import { MAX_THREADS_PER_CALL } from "./src/orchestrations";
-import { threadSignalsSchema } from "./src/threadSignals";
-import { encodeReviewModel, REVIEW_REASONING_DEFAULT } from "./src/pullRequestActions";
-import { reviewPickerValueSchema } from "./src/agentReview";
+import {
+  automationSummarySchema,
+  encodeReviewModel,
+  githubFolderViewSchema,
+  githubSettingsPatchSchema,
+  MAX_THREADS_PER_CALL,
+  REVIEW_REASONING_DEFAULT,
+  REVIEW_SETTINGS,
+  reviewPickerValueSchema,
+  sectionPatchSchema,
+  SETTINGS,
+  subagentSchema,
+  threadPullRequestSchema,
+  threadSignalsSchema,
+} from "bb-plugin-thread-tree/contract";
 
 const BOTS_PLUGIN_ID = "bots-sidebar";
 const THREAD_TREE_PLUGIN_ID = "thread-tree";
@@ -246,8 +252,17 @@ const EMPTY_BOTS_LIST = {
   detachedThreadIds: [],
 } satisfies z.infer<typeof botsListOutputSchema>;
 
+const BOTS_SETTINGS = {
+  showBots: {
+    type: "boolean",
+    label: "Show the Bots section",
+    description: "Specialist bots and their conversations, read from the Bots Sidebar plugin when installed.",
+    default: true,
+  },
+} as const;
+
 export default async function plugin(bb: BbPluginApi) {
-  const settings = bb.settings.define({ ...SETTINGS, ...REVIEW_SETTINGS });
+  const settings = bb.settings.define({ ...BOTS_SETTINGS, ...SETTINGS, ...REVIEW_SETTINGS });
   type RpcInput = Parameters<typeof bb.sdk.plugins.callRpc>[0]["input"];
 
   const callBots = <T,>(method: string, input: RpcInput, outputSchema: z.ZodType<T>) =>
